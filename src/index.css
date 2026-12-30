@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Chakra Petch", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: var(--font-sans);
+    background-color: #050811;
+  }
+
+  button {
+    touch-action: manipulation;
+  }
+}
+
+@keyframes ovx-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ovx-sheet-enter {
+  animation: ovx-sheet-up 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Deep-space orbital starfield with subtle blue horizon glow */
+.earth-space-backdrop {
+  background-color: #050811;
+  background-image:
+    radial-gradient(ellipse at 50% 50%, rgba(59, 130, 246, 0.16) 0%, rgba(15, 23, 42, 0.72) 48%, #03050a 100%),
+    radial-gradient(1px 1px at 10% 16%, rgba(255, 255, 255, 0.88), transparent 100%),
+    radial-gradient(1.5px 1.5px at 24% 74%, rgba(191, 219, 254, 0.82), transparent 100%),
+    radial-gradient(1px 1px at 39% 12%, rgba(255, 255, 255, 0.68), transparent 100%),
+    radial-gradient(1px 1px at 58% 84%, rgba(147, 197, 253, 0.78), transparent 100%),
+    radial-gradient(1.5px 1.5px at 76% 22%, rgba(255, 255, 255, 0.86), transparent 100%),
+    radial-gradient(1px 1px at 89% 62%, rgba(191, 219, 254, 0.78), transparent 100%),
+    radial-gradient(1px 1px at 17% 46%, rgba(255, 255, 255, 0.58), transparent 100%),
+    radial-gradient(1px 1px at 93% 11%, rgba(255, 255, 255, 0.66), transparent 100%),
+    radial-gradient(1px 1px at 67% 41%, rgba(255, 255, 255, 0.48), transparent 100%),
+    radial-gradient(1px 1px at 6% 88%, rgba(255, 255, 255, 0.7), transparent 100%),
+    radial-gradient(1px 1px at 51% 5%, rgba(255, 255, 255, 0.6), transparent 100%),
+    radial-gradient(1.5px 1.5px at 83% 89%, rgba(219, 234, 254, 0.76), transparent 100%),
+    radial-gradient(1px 1px at 32% 33%, rgba(147, 197, 253, 0.5), transparent 100%),
+    radial-gradient(1px 1px at 95% 44%, rgba(255, 255, 255, 0.55), transparent 100%);
+}
+
+/* Crisp custom scrollbars for obsidian-blue sidebars */
+.tn-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.tn-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tn-scroll::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.32);
+  border-radius: 9999px;
+}
+.tn-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(96, 165, 250, 0.65);
+}
+
+/* Keep MapLibre default attribution sleek and out of the way */
+.maplibregl-ctrl-attrib {
+  display: none !important;
+}
+
+.maplibregl-popup-content {
+  background: rgba(7, 11, 20, 0.94) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(59, 130, 246, 0.35) !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(191, 219, 254, 0.16) !important;
+  font-family: var(--font-sans) !important;
+}
+.maplibregl-popup-tip {
+  border-top-color: rgba(7, 11, 20, 0.94) !important;
+}
+.maplibregl-popup-close-button {
+  color: #93c5fd !important;
+  font-size: 16px !important;
+  padding: 2px 6px !important;
+}
+.maplibregl-popup-close-button:hover {
+  color: #f8fafc !important;
+}
+
+/* Unified obsidian-slate command HUD glass with subtle blue sheen */
+.tn-glass {
+  background: rgba(7, 11, 20, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow:
+    0 10px 30px rgba(2, 6, 16, 0.56),
+    inset 0 1px 0 rgba(226, 232, 240, 0.1);
+}
+
+.tn-glass-strong {
+  background: rgba(7, 11, 20, 0.9);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(96, 165, 250, 0.26);
+  box-shadow:
+    0 20px 54px rgba(2, 6, 16, 0.72),
+    0 0 24px rgba(59, 130, 246, 0.12),
+    inset 0 1px 0 rgba(191, 219, 254, 0.16);
+}
+
+/* Subtle L-shaped orbital viewfinder corner brackets without extra DOM nodes */
+.tn-reticle {
+  position: relative;
+}
+.tn-reticle::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(#60a5fa, #60a5fa) top left / 10px 1.5px no-repeat,
+    linear-gradient(#60a5fa, #60a5fa) top left / 1.5px 10px no-repeat,
+    linear-gradient(#60a5fa, #60a5fa) top right / 10px 1.5px no-repeat,
+    linear-gradient(#60a5fa, #60a5fa) top right / 1.5px 10px no-repeat,
+    linear-gradient(#60a5fa, #60a5fa) bottom left / 10px 1.5px no-repeat,
+    linear-gradient(#60a5fa, #60a5fa) bottom left / 1.5px 10px no-repeat,
+    linear-gradient(#60a5fa, #60a5fa) bottom right / 10px 1.5px no-repeat,
+    linear-gradient(#60a5fa, #60a5fa) bottom right / 1.5px 10px no-repeat;
+  opacity: 0.72;
+}
+
+/* Subtle orbital viewport edge vignette framing the 3D globe */
+.tn-orbital-frame {
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 68%, rgba(5, 8, 17, 0.36) 100%);
+}
+
+/* Calibrated precision slider rail & blue thumb */
+.tn-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(59, 130, 246, 0.28);
+  border-radius: 9999px;
+  height: 3px;
+  outline: none;
+}
+.tn-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: #3b82f6;
+  border: 1.5px solid #eff6ff;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.75);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tn-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+.tn-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: #3b82f6;
+  border: 1.5px solid #eff6ff;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.75);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

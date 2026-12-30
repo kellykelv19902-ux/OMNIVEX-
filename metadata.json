@@ -1,0 +1,6 @@
+{
+  "name": "TrackNova Earth",
+  "description": "Interactive 3D globe, satellite & street mapping, 3D buildings, routing, street-level imagery discovery, live GPS, and consent-based location sharing platform.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
